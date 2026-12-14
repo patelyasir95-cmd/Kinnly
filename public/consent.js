@@ -1,6 +1,6 @@
 /* Cookie consent + Meta pixel. Nothing loads, and no banner shows, until PIXEL_ID is set. */
 (function(){
-  var PIXEL_ID='';
+  var PIXEL_ID='1902414930772305';
   if(!PIXEL_ID)return;
   var KEY='kinnly-consent',loaded=false;
   function read(){try{return localStorage.getItem(KEY)}catch(e){return null}}
