@@ -1,0 +1,780 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kinnly</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout: BiteBot-style. Dark hero with serif headline, framed video, glass stats card; pale platform grid; dark six-job section with alternating framed product screens. Single deliberate dark look, colours explicit. */
+:root{
+  --ink:#09080f; --ink2:#100e1a; --frame:#05040a; --paper:#f5f4f9; --white:#ffffff;
+  --accent:#b9a2ff; --accent-d:#5b34c9; --tagbg:rgba(185,162,255,.08); --tagline:rgba(185,162,255,.28);
+  --warm:#f08a6e; --ok:#3fbf8f;
+  --txt-d:#f1effa; --mut-d:#a19eb6; --line-d:rgba(255,255,255,.1);
+  --txt-l:#14111f; --mut-l:#5d5a70; --line-l:#dcd9e6;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:"DM Sans","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--ink);color:var(--txt-d);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+p{margin:0}
+a{color:inherit}
+.in{max-width:1180px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;letter-spacing:-.01em;text-wrap:balance}
+h1{font-size:clamp(2.7rem,7.2vw,4.9rem);line-height:1.02}
+h2{font-size:clamp(2.1rem,4.8vw,3.3rem);line-height:1.06}
+h3{font-size:1.7rem;line-height:1.12}
+.it{font-style:italic;color:var(--accent)}
+.light .it{color:var(--accent-d)}
+.eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--mut-d);display:inline-flex;align-items:center;gap:10px}
+.eyebrow.dot::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.light .eyebrow{color:var(--mut-l)}
+.lead{color:var(--mut-d);font-size:1.1rem;max-width:62ch}
+.light .lead{color:var(--mut-l)}
+.btn{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#170c38;font-weight:700;text-decoration:none;padding:14px 28px;border-radius:999px;font-size:1rem;border:1px solid var(--accent);font-family:inherit;cursor:pointer;transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-1px);background:#cbb9ff}
+.btn.ghost{background:transparent;color:var(--txt-d);border-color:var(--line-d)}
+.light .btn.ghost{color:var(--txt-l);border-color:var(--line-l)}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+/* nav */
+.nav{border-bottom:1px solid var(--line-d);position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:rgba(9,8,15,.86);backdrop-filter:blur(10px)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:21;background:var(--ink)}
+.nav .in{display:flex;align-items:center;justify-content:space-between;gap:16px;height:66px}
+.logo{font-family:var(--sans);font-weight:700;font-size:1.45rem;letter-spacing:-.03em;text-decoration:none;display:flex;align-items:center;gap:9px;color:var(--accent)}
+.logo img{display:block;height:30px;width:auto}
+.nav ul{display:flex;gap:34px;list-style:none;margin:0;padding:0;font-size:.95rem}
+.nav ul a{text-decoration:none;color:var(--mut-d)}
+.nav ul a:hover{color:var(--txt-d)}
+.nav .btn{padding:9px 20px;font-size:.92rem}
+@media(max-width:820px){.nav ul{display:none}}
+
+/* hero */
+.hero{padding-block:76px 0;text-align:center;background:radial-gradient(70% 45% at 50% 0%,rgba(185,162,255,.13),transparent 70%),var(--ink)}
+.hero h1{margin:22px auto 0;max-width:14ch}
+.hero .lead{margin:24px auto 0}
+.hero .lead b{color:var(--txt-d);font-weight:700}
+.hero .btn{margin-top:34px}
+
+/* video frames (placeholders until real recordings are added) */
+.vid{position:relative;border:1px solid rgba(185,162,255,.2);border-radius:18px;overflow:hidden;background:#000;aspect-ratio:16/9;max-width:100%}
+.vid .poster{position:absolute;inset:0;background:radial-gradient(50% 70% at 70% 40%,rgba(185,162,255,.28),transparent 70%),radial-gradient(40% 60% at 20% 80%,rgba(240,138,110,.14),transparent 70%),linear-gradient(160deg,#17142b,#07060d)}
+.vid .poster::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:44px 44px}
+.play{position:absolute;left:50%;top:50%;width:76px;height:52px;margin:-26px 0 0 -38px;border-radius:14px;background:var(--accent);display:grid;place-items:center;z-index:2;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.play::after{content:"";border-left:18px solid #170c38;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:4px}
+.sub{position:absolute;left:0;right:0;bottom:8%;text-align:center;z-index:2;padding-inline:16px}
+.sub span{background:#000;color:#fff;font-weight:700;font-size:clamp(.8rem,1.8vw,1.15rem);padding:4px 10px;line-height:1.8;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.ph{position:absolute;top:16px;left:16px;z-index:3;font-family:var(--mono);font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(0,0,0,.6);border:1px dashed rgba(255,255,255,.3);color:#ddd;border-radius:999px;padding:5px 12px}
+.hero .vid{margin:60px auto 0}
+
+/* ===== Kinnly hero video player (from kinnly-hero-player.html) ===== */
+:root{--kv-accent:#b9a2ff;--kv-ink:#0e0c17;--kv-text:#f1effa;--kv-muted:#c9c5dc}
+.kvp{position:relative;max-width:1100px;margin:0 auto;aspect-ratio:16/9;border-radius:20px;overflow:hidden;background:#000;box-shadow:0 30px 80px rgba(0,0,0,.45)}
+.kvp video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000}
+.kvp-start{position:absolute;inset:0;border:0;padding:0;background:transparent;cursor:pointer;display:grid;place-items:center}
+.kvp-play{width:88px;height:60px;border-radius:16px;background:var(--kv-accent);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .15s}
+.kvp-play::after{content:"";border-left:20px solid var(--kv-ink);border-top:12px solid transparent;border-bottom:12px solid transparent;margin-left:5px}
+.kvp-start:hover .kvp-play{transform:scale(1.06)}
+.kvp-start[hidden]{display:none}
+/* muted autoplay preview with a click-to-listen prompt (Vidalytics-style) */
+.kvp-unmute{display:none;flex-direction:column;align-items:center;gap:4px;background:var(--kv-accent);color:var(--kv-ink);border-radius:18px;padding:18px 28px;box-shadow:0 10px 30px rgba(0,0,0,.35);font-family:"DM Sans",system-ui,sans-serif;animation:kvpPulse 2s ease-in-out infinite}
+.kvp-unmute b{font-weight:700;font-size:1.05rem}
+.kvp-unmute small{font-weight:500;font-size:.85rem}
+.kvp.is-preview .kvp-unmute{display:flex}
+.kvp.is-preview .kvp-play{display:none}
+@keyframes kvpPulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){.kvp-unmute{animation:none}}
+@media(max-width:560px){.kvp-unmute{padding:12px 18px}.kvp-unmute svg{width:26px;height:26px}}
+.kvp-cap{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);background:rgba(9,8,15,.75);color:#fff;font:500 .95rem "DM Sans",sans-serif;padding:10px 16px;border-radius:999px;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.kvp-over{position:absolute;inset:0;display:grid;place-items:center;background:rgba(9,8,15,.62);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);padding:16px;animation:kvpIn .25s ease}
+.kvp-over[hidden]{display:none}
+@keyframes kvpIn{from{opacity:0}to{opacity:1}}
+.kvp-card{max-width:560px;width:100%;background:rgba(22,19,36,.94);border:1px solid rgba(185,162,255,.4);border-radius:20px;padding:28px 30px;color:var(--kv-text);box-shadow:0 30px 80px rgba(0,0,0,.5);box-sizing:border-box}
+.kvp-k{font:500 .7rem "JetBrains Mono",monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--kv-accent);margin:0}
+.kvp-card h3{font-size:clamp(1.3rem,2.6vw,1.9rem);line-height:1.12;margin:.5rem 0 .6rem;letter-spacing:-.02em}
+.kvp-card h3 span{color:var(--kv-accent)}
+.kvp-t{margin:0 0 1.2rem;color:var(--kv-muted);font-size:.98rem;line-height:1.5}
+.kvp-b{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.kvp-cta{background:var(--kv-accent);color:var(--kv-ink);border-radius:999px;padding:13px 22px;font:600 .95rem "DM Sans",sans-serif;text-decoration:none}
+.kvp-cta:hover{filter:brightness(1.06)}
+.kvp-resume{background:transparent;border:1px solid rgba(255,255,255,.3);color:#fff;border-radius:999px;padding:13px 22px;font:600 .95rem "DM Sans",sans-serif;cursor:pointer}
+.kvp-resume:hover{border-color:#fff}
+@media(max-width:560px){.kvp{border-radius:14px}.kvp-card{padding:18px}.kvp-t{display:none}.kvp-cap{display:none}.kvp-cta,.kvp-resume{padding:10px 16px;font-size:.85rem}}
+/* site fit: hero spacing, and keep the cards as in the standalone player (site h3 is serif, hero is centred) */
+.hero .kvp{margin:60px auto 0;text-align:left;line-height:normal}
+.kvp-card h3{font-family:"DM Sans",system-ui,sans-serif;font-weight:700}
+
+.stats{position:relative;z-index:3;margin:44px auto 0;max-width:900px;display:grid;grid-template-columns:repeat(4,1fr);background:rgba(16,14,26,.9);border:1px solid var(--line-d);border-radius:16px}
+.stats div{padding:24px 18px;border-left:1px solid var(--line-d);text-align:center}
+.stats div:first-child{border-left:0}
+.stats b{display:block;font-family:var(--serif);font-weight:400;font-size:2.1rem;line-height:1.1;color:var(--accent)}
+.stats div:nth-child(n+2) b{color:var(--txt-d)}
+.stats span{font-family:var(--mono);font-size:.64rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut-d)}
+.assure{display:flex;gap:10px 26px;flex-wrap:wrap;justify-content:center;padding-block:28px 76px;color:var(--mut-d);font-size:.93rem}
+.assure i{font-style:normal;color:var(--accent)}
+@media(max-width:700px){.stats{grid-template-columns:1fr 1fr}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line-d)}}
+
+/* bands */
+.band{padding-block:96px}
+.light{background:var(--paper);color:var(--txt-l)}
+.dark2{background:var(--ink2)}
+.head{display:grid;gap:18px;justify-items:center;text-align:center;margin-bottom:52px}
+.head .lead{margin:0 auto}
+
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line-l);border:1px solid var(--line-l);border-radius:16px;overflow:hidden}
+.cell{background:var(--white);padding:30px;display:grid;gap:12px;align-content:start;min-width:0}
+.cell .num{font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;color:var(--accent-d);display:flex;justify-content:space-between;align-items:center}
+.cell svg{width:26px;height:26px;fill:none;stroke:var(--accent-d);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.cell h3{font-size:1.55rem}
+.cell p{color:var(--mut-l);font-size:.97rem}
+@media(max-width:900px){.grid3{grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.grid3{grid-template-columns:1fr}}
+
+.twin{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.pc{border:1px solid var(--line-d);border-radius:18px;padding:40px;display:grid;gap:18px;align-content:start;background:var(--ink2);min-width:0}
+.pc h3{font-size:2.3rem}
+.pc ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pc li{display:flex;gap:12px}
+.pc li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--accent);margin-top:.7em}
+.pc .built{font-size:.93rem;color:var(--mut-d)}
+.pc .built b{color:var(--txt-d)}
+.pc .btn{justify-self:start;margin-top:6px}
+@media(max-width:820px){.twin{grid-template-columns:1fr}.pc{padding:28px}}
+
+/* six jobs */
+.jobs{background:var(--ink);padding-block:96px 40px}
+.flowline{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 14px;font-family:var(--mono);font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mut-d);margin-bottom:24px}
+.flowline a{text-decoration:none}
+.flowline a:hover{color:var(--accent)}
+.flowline i{font-style:normal;color:var(--accent);letter-spacing:0}
+.job{display:grid;grid-template-columns:1.15fr 1fr;gap:72px;align-items:center;padding-block:76px;border-top:1px solid rgba(185,162,255,.12);scroll-margin-top:80px}
+.job:nth-of-type(even) .media{order:2}
+.job>div{min-width:0}
+.numc{width:62px;height:62px;border-radius:50%;border:1px solid var(--line-d);background:rgba(255,255,255,.02);display:grid;place-items:center;font-family:var(--mono);font-size:1rem;color:var(--accent)}
+.lab{font-family:var(--mono);font-size:.82rem;letter-spacing:.2em;text-transform:uppercase;color:var(--accent);margin-top:34px}
+.job h3{font-size:clamp(2.3rem,4.4vw,3.5rem);line-height:1.05;margin-top:16px}
+.job .copy{color:var(--mut-d);font-size:1.12rem;margin-top:22px;max-width:52ch}
+.tags{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+.tag{font-family:var(--mono);font-size:.8rem;letter-spacing:.04em;border:1px solid var(--tagline);background:var(--tagbg);color:var(--accent);border-radius:8px;padding:9px 14px}
+@media(max-width:900px){.job{grid-template-columns:1fr;gap:36px;padding-block:56px}.job:nth-of-type(even) .media{order:0}.lab{margin-top:24px}}
+
+.frame{position:relative;background:var(--frame);border:1px solid rgba(185,162,255,.2);border-radius:22px;padding:7% 6%;box-shadow:0 40px 80px -40px rgba(91,52,201,.45)}
+.pill{position:absolute;top:2.2%;left:2.2%;z-index:6;background:rgba(48,44,66,.92);color:#fff;border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:2px 12px;font-size:.74rem}
+.screen{position:relative;width:100%;aspect-ratio:680/425;overflow:hidden;border-radius:8px;background:#fff}
+.app{position:absolute;top:0;left:0;width:680px;height:425px;transform:scale(var(--s,1));transform-origin:0 0;background:#fff;color:#1b1830;font:12px/1.35 var(--sans);overflow:hidden}
+
+/* app UI kit (all sizes in the 680x425 canvas) */
+.a-top{height:38px;display:flex;align-items:center;gap:8px;padding:0 16px;font-weight:700;font-size:13px;border-bottom:1px solid #eeedf4}
+.a-logo{width:14px;height:14px;border-radius:4px;background:var(--accent-d)}
+.a-tabs{height:32px;display:flex;gap:22px;padding:0 44px;align-items:flex-end;border-bottom:1px solid #eeedf4;font-size:11px;color:#6b6880}
+.a-tabs span{padding-bottom:8px}
+.a-tabs .on{color:#1b1830;border-bottom:2px solid var(--accent-d)}
+.a-split{display:grid;height:307px}
+.a-side{border-right:1px solid #eeedf4;padding:10px 0;display:flex;flex-direction:column}
+.a-hint{display:flex;justify-content:space-between;align-items:center;padding:6px 14px;background:#f3f0fd;font-size:10px;color:#6b6880}
+.a-row{display:flex;justify-content:space-between;padding:9px 14px;border-bottom:1px solid #f1f0f6;font-size:11px;color:#4a4760}
+.a-row i{font-style:normal;color:#aaa6bf}
+.a-mini{font-size:9px;font-weight:700;padding:3px 8px;border-radius:5px;border:1px solid #dcd9e6}
+.a-mini.dk{background:#241a4a;color:#fff;border-color:#241a4a}
+.a-toggle{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:auto 12px 6px}
+.a-toggle span{text-align:center;font-size:9.5px;font-weight:700;padding:6px;border-radius:999px;background:#f3f2f8}
+.a-toggle .on{background:#241a4a;color:#fff}
+.a-sub{font-size:9.5px;color:#8a879d;padding:2px 14px}
+.a-canvas{background:#4a4658;display:grid;place-items:center}
+.a-foot{height:48px;display:flex;justify-content:center;align-items:center;gap:8px;border-top:1px solid #eeedf4}
+.a-btn{font-size:9.5px;font-weight:700;padding:7px 14px;border-radius:6px;background:#f3f2f8;color:#4a4760}
+.a-btn.dk{background:#3d2a8a;color:#fff;padding-inline:30px}
+.a-btn.ol{background:#fff;border:1px solid var(--accent-d);color:var(--accent-d)}
+.ad{width:236px;height:290px;border-radius:4px;overflow:hidden;position:relative;background:linear-gradient(170deg,#e9d8cc,#c9a998)}
+.ad .hd{position:absolute;left:84px;top:44px;width:74px;height:88px;border-radius:50%;background:#a87a62}
+.ad .hr{position:absolute;left:72px;top:30px;width:98px;height:110px;border-radius:50% 50% 40% 40%;background:#3a2620;clip-path:inset(0 0 46% 0)}
+.ad .bd{position:absolute;left:38px;top:128px;width:166px;height:140px;border-radius:80px 80px 0 0;background:#6f6a8f}
+.ad .plant{position:absolute;right:14px;top:22px;width:34px;height:60px;border-radius:50% 50% 8px 8px;background:#7d9a7a;opacity:.7}
+.ad .ov{position:absolute;inset:auto 0 0;padding:16px 14px 12px;background:linear-gradient(transparent,rgba(20,14,30,.88) 34%);color:#fff;display:grid;gap:4px}
+.ad .ov b{font-family:var(--serif);font-weight:400;font-size:17px;line-height:1.1}
+.ad .ov span{font-size:9px;opacity:.85}
+.ad .ov em{font-style:normal;justify-self:start;background:var(--warm);font-size:9px;font-weight:700;padding:6px 11px;border-radius:999px;margin-top:4px}
+.ad .ov small{font-size:7px;letter-spacing:.1em;opacity:.7;margin-top:2px}
+
+.card{background:#fff;border:1px solid #eceaf3;border-radius:8px}
+.cap{font-size:8.5px;letter-spacing:.12em;text-transform:uppercase;color:#8a879d;font-weight:700}
+.l-rows{display:grid;gap:6px}
+.l-row{display:grid;grid-template-columns:22px 1fr auto;gap:8px;align-items:center;border:1px solid #eceaf3;border-radius:6px;padding:6px 9px}
+.l-ic{width:20px;height:20px;border-radius:6px;display:grid;place-items:center;font-size:10px}
+.l-row b{display:block;font-size:10px}
+.l-row small{font-size:7.5px;letter-spacing:.1em;text-transform:uppercase;color:#8a879d}
+.l-row u{text-decoration:none;font-size:8.5px;color:var(--accent-d)}
+.ready{font-size:9px;color:#1f7a55;background:#eaf8f1;border:1px solid #c9eedb;border-radius:6px;padding:7px 10px}
+.go{display:inline-flex;align-items:center;gap:5px;background:#3d2a8a;color:#fff;font-size:9.5px;font-weight:700;padding:7px 14px;border-radius:6px}
+.post{display:grid;gap:7px;padding:10px}
+.av{width:22px;height:22px;border-radius:50%;background:linear-gradient(135deg,var(--accent),var(--warm))}
+
+.lp-side{background:#f6f4fc;padding:14px;display:grid;gap:9px;align-content:start}
+.lp-pub{display:flex;justify-content:space-between;align-items:center;font-size:8.5px;background:#ecfaf3;border:1px solid #c9eedb;border-radius:6px;padding:7px 9px;color:#1f7a55}
+.inp{display:flex;gap:6px}
+.inp span{flex:1;border:1px solid #dcd9e6;background:#fff;border-radius:6px;padding:7px 9px;font-size:9.5px;color:#4a4760}
+.inp i{width:28px;border-radius:6px;background:#cfc3f7}
+.chips{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+.chips span{font-size:8.5px;padding:3px 8px;border-radius:999px;color:#4a4760}
+.chips .on{background:#241a4a;color:#fff}
+.lp-prev{background:#141220;padding:10px 14px;display:grid;grid-template-rows:auto 1fr;gap:10px}
+.lp-bar{display:flex;justify-content:space-between;align-items:center;color:#fff;font-size:9.5px;font-weight:700}
+.lp-bar span span{font-size:7.5px;letter-spacing:.08em;background:#2b2840;color:#aaa6bf;padding:3px 7px;border-radius:4px;margin-left:3px}
+.lp-bar span span.on{background:#4a4660;color:#fff}
+.phone{justify-self:center;width:228px;background:#fff;border-radius:6px 6px 0 0;padding:12px 14px;display:grid;gap:8px;align-content:start;overflow:hidden}
+.phone h5{margin:0;font-family:var(--sans);font-size:17px;line-height:1.1;font-weight:700}
+.chk{font-size:9px;color:#4a4760;display:flex;gap:6px}
+.chk::before{content:"✓";color:var(--accent-d);font-weight:700}
+.offer{border:1.5px solid #f5c48a;border-radius:8px;padding:8px 10px;display:flex;gap:10px;align-items:center}
+.offer b{font-size:24px;color:var(--accent-d);line-height:1}
+
+.inbox-l{border-right:1px solid #eeedf4;display:flex;flex-direction:column}
+.ib{display:grid;grid-template-columns:26px 1fr auto;gap:8px;padding:9px 12px;border-bottom:1px solid #f1f0f6;align-items:center}
+.ib.on{background:#f3f0fd}
+.ib b{font-size:10.5px;display:block}
+.ib span{font-size:9px;color:#8a879d;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib small{font-size:8px;color:#8a879d}
+.ch{font-size:7px;font-weight:700;letter-spacing:.06em;padding:2px 5px;border-radius:4px;background:#eceaf3;color:#4a4760;margin-left:4px;vertical-align:middle}
+.thread{display:flex;flex-direction:column;background:#faf9fd}
+.th-h{display:flex;justify-content:space-between;align-items:center;padding:10px 14px;border-bottom:1px solid #eeedf4;background:#fff}
+.sw{display:inline-flex;align-items:center;gap:6px;font-size:9px;color:#1f7a55;font-weight:700}
+.sw i{width:24px;height:13px;border-radius:999px;background:var(--ok);position:relative}
+.sw i::after{content:"";position:absolute;right:2px;top:2px;width:9px;height:9px;border-radius:50%;background:#fff}
+.msgs{flex:1;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.m{max-width:72%;padding:8px 11px;border-radius:12px;font-size:10.5px;line-height:1.4}
+.m.c{background:#fff;border:1px solid #eceaf3;align-self:flex-start;border-bottom-left-radius:3px}
+.m.a{background:#3d2a8a;color:#fff;align-self:flex-end;border-bottom-right-radius:3px}
+.slots{display:flex;gap:5px;margin-top:6px}
+.slots span{background:rgba(255,255,255,.16);border-radius:5px;padding:3px 7px;font-size:9px;font-weight:700}
+.slots .on{background:#fff;color:#3d2a8a}
+.cmpz{margin:0 14px 12px;border:1px solid #e4e1ee;border-radius:8px;background:#fff;padding:8px 10px;font-size:9.5px;color:#8a879d;display:flex;justify-content:space-between}
+
+.flowc{background:#f7f6fb;background-image:radial-gradient(#dcd9e6 1px,transparent 1px);background-size:14px 14px;position:relative}
+.node{position:absolute;width:190px;background:#fff;border:1px solid #e4e1ee;border-radius:8px;padding:8px 10px;display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:center;box-shadow:0 2px 6px rgba(30,20,60,.05)}
+.node b{font-size:10px;display:block}
+.node small{font-size:8.5px;color:#8a879d}
+.node .l-ic{width:22px;height:22px}
+.wire{position:absolute;background:#c9c3dd}
+.br{position:absolute;font-size:8px;font-weight:700;padding:2px 7px;border-radius:999px}
+.rside{border-left:1px solid #eeedf4;padding:12px;display:grid;gap:10px;align-content:start}
+.sms{background:#eceaf3;border-radius:12px 12px 12px 3px;padding:9px 11px;font-size:10px;line-height:1.45}
+
+/* animated cursor, mimics a screen recording */
+.cur{position:absolute;z-index:5;width:18px;height:24px;animation:cur 6s ease-in-out infinite}
+.rip{position:absolute;z-index:4;width:30px;height:30px;margin:-12px 0 0 -12px;border-radius:50%;background:rgba(91,52,201,.35);transform:scale(0);animation:rip 6s ease-out infinite}
+@keyframes cur{0%{transform:translate(-150px,-90px);opacity:0}12%{opacity:1}52%{transform:translate(0,0)}58%{transform:translate(0,0) scale(.85)}64%,100%{transform:translate(0,0) scale(1);opacity:1}}
+@keyframes rip{0%,56%{transform:scale(0);opacity:1}80%,100%{transform:scale(2.4);opacity:0}}
+
+/* call recording frame */
+.callv{position:relative;aspect-ratio:16/10;background:#000;border-radius:10px;overflow:hidden}
+.cv-h{position:absolute;top:6%;left:5%;right:5%;display:flex;gap:14px;align-items:center;z-index:2}
+.cv-h .lg{width:clamp(34px,5vw,52px);aspect-ratio:1;border-radius:50%;background:var(--accent);display:grid;place-items:center;flex:none}
+.cv-h .lg::after{content:"";width:38%;aspect-ratio:1;border-radius:50%;border:3px solid #170c38}
+.cv-h b{display:block;color:#fff;font-size:clamp(.85rem,1.8vw,1.25rem);line-height:1.2}
+.cv-h span{color:#ddd;font-size:clamp(.7rem,1.3vw,.9rem)}
+.wave{position:absolute;left:0;right:0;top:50%;height:22%;transform:translateY(-50%);display:flex;align-items:center;gap:2px;padding-inline:1%}
+.wave i{flex:1;background:var(--accent);border-radius:3px;height:var(--h);animation:wv 1.6s ease-in-out infinite;animation-delay:var(--d)}
+@keyframes wv{50%{height:calc(var(--h) * .45)}}
+.callv .play{background:var(--warm)}
+.callv .play::after{border-left-color:#fff}
+.callv .sub{bottom:13%;transition:opacity .35s}
+.callv .sub.fade{opacity:0}
+.callv .sub em{display:block;font-style:normal;font-family:var(--mono);font-size:clamp(.58rem,1.1vw,.7rem);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin-bottom:6px}
+.callv .sub em.caller{color:var(--warm)}
+.callv .play{top:44%}
+
+/* compare, proof, pricing, audit */
+.cmp{border:1px solid var(--line-d);border-radius:18px;overflow:hidden;background:var(--ink);max-width:880px;margin:0 auto}
+.cmp .r{display:grid;grid-template-columns:1fr 1fr 1fr;border-top:1px solid var(--line-d);align-items:center}
+.cmp .r:first-child{border-top:0;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut-d);background:rgba(255,255,255,.03)}
+.cmp .r>div{padding:18px 22px;min-width:0}
+.cmp .r>div:nth-child(2){color:var(--mut-d)}
+.cmp .r:first-child>div:nth-child(3){color:var(--accent)}
+.cmp .y::before{content:"✓  ";color:var(--accent);font-weight:700}
+.note{text-align:center;margin-top:20px;font-size:.84rem;color:var(--mut-d)}
+.light .note{color:var(--mut-l)}
+@media(max-width:620px){.cmp .r{font-size:.88rem}.cmp .r>div{padding:14px 12px}}
+.proof .vid{max-width:960px;margin:0 auto}
+.proof .cap2{text-align:center;margin-top:16px;font-family:var(--mono);font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut-d)}
+
+.price{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.plan{border:1px solid var(--line-l);border-radius:18px;padding:34px;background:var(--white);display:grid;gap:14px;align-content:start;min-width:0}
+.plan h3{font-size:1.9rem}
+.plan .amt{font-family:var(--serif);font-size:3.2rem;line-height:1}
+.plan .amt small{font-family:var(--sans);font-size:.95rem;color:var(--mut-l)}
+.plan .su{font-family:var(--mono);font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-d)}
+.plan ul{list-style:none;margin:0;padding:0;display:grid;gap:9px;font-size:.96rem;color:var(--mut-l)}
+.plan li{display:flex;gap:10px}
+.plan li::before{content:"✓";color:var(--accent-d);font-weight:700}
+.plan .btn{justify-self:start;margin-top:8px}
+.plan.hot{background:var(--ink);border-color:var(--ink);color:var(--txt-d)}
+.plan.hot .amt small,.plan.hot ul{color:var(--mut-d)}
+.plan.hot .su,.plan.hot li::before{color:var(--accent)}
+.plan{position:relative}
+.bill{display:inline-flex;gap:4px;padding:4px;border:1px solid var(--line-l);border-radius:999px;background:var(--white);margin-top:6px}
+.bill button{font:inherit;font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;border:0;background:transparent;color:var(--mut-l);padding:9px 18px;border-radius:999px;cursor:pointer}
+.bill button span{letter-spacing:.04em;text-transform:none;font-family:var(--sans);font-size:.8rem;color:var(--accent-d);margin-left:4px}
+.bill button[aria-pressed="true"]{background:var(--txt-l);color:#fff}
+.bill button[aria-pressed="true"] span{color:var(--accent)}
+.amt span{display:inline-block;font-variant-numeric:tabular-nums}
+.amt.flip span{animation:flip .35s ease}
+@keyframes flip{0%{opacity:0;transform:translateY(8px)}100%{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.amt.flip span{animation:none}}
+.plan li.bonus{display:block;border-top:1px dashed var(--line-l);padding-top:10px;margin-top:4px;color:var(--txt-l);font-weight:500}
+.plan li.bonus::before{content:"✦ ";color:var(--accent-d)}
+.plan li.bonus em{display:inline-block;font-style:normal;font-family:var(--mono);font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;background:rgba(91,52,201,.1);color:var(--accent-d);border-radius:999px;padding:3px 9px;margin-left:4px;vertical-align:middle}
+.plan.hot li.bonus{color:var(--txt-d);border-top-color:var(--line-d)}
+.plan.hot li.bonus em{background:rgba(185,162,255,.15);color:var(--accent)}
+.onb{font-family:var(--mono);font-size:.74rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-d);margin-top:4px}
+.pop{position:absolute;top:-12px;left:34px;background:var(--accent);color:#170c38;font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;text-transform:uppercase;font-weight:500;padding:5px 12px;border-radius:999px}
+.plan li:first-child:last-child,.plan li{align-items:flex-start}
+@media(max-width:900px){.price{grid-template-columns:1fr}}
+
+.audit{text-align:center;display:grid;gap:22px;justify-items:center}
+.audit h2{max-width:18ch}
+.slot{border:1px dashed var(--line-d);border-radius:14px;padding:16px 26px;color:var(--mut-d);font-size:.92rem;display:grid;gap:4px}
+.slot b{color:var(--txt-d);font-weight:500}
+footer{border-top:1px solid var(--line-d);padding-block:30px 40px;color:var(--mut-d);font-size:.86rem}
+footer .in{display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between}
+@media(prefers-reduced-motion:reduce){.cur,.rip,.wave i{animation:none}.rip{display:none}html{scroll-behavior:auto}.btn:hover{transform:none}}
+
+button.play{border:0;cursor:pointer;padding:0}
+.callv .play{transition:opacity .25s,transform .15s}
+.callv .play:hover{transform:scale(1.05)}
+.callv.on .play{opacity:0}
+.callv.on:hover .play{opacity:1}
+.callv.on .play::after{border:0;width:16px;height:20px;margin:0;background:linear-gradient(90deg,#fff 0 35%,transparent 35% 65%,#fff 65%)}
+.wave i{animation-play-state:paused}
+.callv.on .wave i{animation-play-state:running}
+.callv .sub.idle span{background:transparent;color:#cfc9e6;font-weight:500}
+.prog{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.08);z-index:3}
+.prog i{display:block;height:100%;width:0;background:var(--accent)}
+.nav .dd{position:relative}
+.nav .dd summary{list-style:none;cursor:pointer;color:var(--mut-d)}
+.nav .dd summary::-webkit-details-marker{display:none}
+.nav .dd summary::after{content:" ▾";font-size:.7em}
+.nav .dd[open] summary,.nav .dd summary:hover{color:var(--txt-d)}
+.ddm{position:absolute;top:calc(100% + 14px);left:-18px;width:300px;background:#12101d;border:1px solid var(--line-d);border-radius:14px;padding:8px;display:grid;gap:2px;box-shadow:0 20px 40px rgba(0,0,0,.4);z-index:30}
+.ddm a{display:grid;gap:1px;padding:9px 12px;border-radius:9px;text-decoration:none}
+.ddm a:hover{background:rgba(185,162,255,.08)}
+.ddm b{font-weight:500;color:var(--txt-d);font-size:.95rem}
+.ddm span{font-size:.8rem;color:var(--mut-d)}
+.nav ul a.on,.nav .dd.on summary{color:var(--accent)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
+.fgrid b{display:block;font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mut-d);margin-bottom:12px}
+.fgrid a{display:block;color:var(--txt-d);text-decoration:none;font-size:.92rem;padding:3px 0}
+.fgrid a:hover{color:var(--accent)}
+.fgrid p{color:var(--mut-d);font-size:.92rem;max-width:30ch;margin-top:10px}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:34px;padding-top:20px;border-top:1px solid var(--line-d);font-size:.82rem}
+@media(max-width:800px){.fgrid{grid-template-columns:1fr 1fr}}
+.cell{text-decoration:none;color:inherit;transition:background .15s}
+a.cell:hover{background:#faf9fd}
+.cell .more{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-d);margin-top:4px}
+.more-l{display:inline-block;margin-top:22px;font-family:var(--mono);font-size:.78rem;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);text-decoration:none}
+.more-l:hover{text-decoration:underline}
+
+.legal a{color:inherit;text-decoration:none}.legal a:hover{text-decoration:underline}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="cursor" viewBox="0 0 18 24"><path d="M2 1.5v18.5l4.6-4.4 3.2 7 3-1.4-3.1-6.8h6.3z" fill="#fff" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/></symbol></defs></svg>
+
+<div class="nav"><div class="in">
+  <a class="logo" href="#top"><img src="kinnly-logo-white.svg?v=3" alt="Kinnly" width="123" height="30"></a>
+  <ul><li><details class="dd"><summary>Features</summary><div class="ddm"><a href="receptionist.html"><b>AI Receptionist</b><span>Answers and books calls 24/7</span></a><a href="messaging.html"><b>AI Messaging</b><span>Instant replies on text, chat and social</span></a><a href="ad-studio.html"><b>Ad Studio &amp; Launcher</b><span>Create ads and go live on 5 platforms</span></a><a href="landing-pages.html"><b>Landing Pages</b><span>A booking page for every campaign</span></a><a href="local-seo.html"><b>Local SEO</b><span>Show up first when people search nearby</span></a><a href="retention.html"><b>Retention</b><span>Rebooking, aftercare and reviews on autopilot</span></a><a href="growth-sessions.html"><b>Growth Sessions</b><span>Monthly live calls on updates and strategy</span></a></div></details></li><li><a href="#how">How it works</a></li><li><a href="pricing.html">Pricing</a></li></ul>
+  <a class="btn" href="#audit">Book a free audit</a>
+</div></div>
+
+<header class="hero" id="top"><div class="in">
+  <p class="eyebrow dot">AI for health clinics, beauty &amp; appointment businesses</p>
+  <h1>One AI platform to book, convert and <span class="it">keep more clients.</span></h1>
+  <p class="lead"><b>Launch proven campaigns in minutes.</b> Kinnly captures every enquiry, follows up instantly, books appointments and brings clients back between visits. All from one system.</p>
+  <a class="btn" href="#audit">Book a free strategy audit</a>
+
+  <!-- ===== Kinnly hero video player ===== -->
+  <div class="kvp" id="kvp">
+    <video id="kvpVideo" playsinline muted autoplay loop preload="metadata" poster="hero-poster.jpg">
+      <source src="hero.mp4" type="video/mp4">
+    </video>
+    <button class="kvp-start" id="kvpStart" aria-label="Play video with sound"><span class="kvp-unmute" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><b>Your video is playing</b><small>Click to listen</small></span><span class="kvp-play" aria-hidden="true"></span><span class="kvp-cap">Watch: fill your diary without a marketing agency</span></button>
+    <div class="kvp-over" id="kvpOver" hidden>
+      <div class="kvp-card" role="dialog" aria-labelledby="kvpTitle">
+        <p class="kvp-k" id="kvpKicker">Included on every plan</p>
+        <h3 id="kvpTitle">Monthly Kinnly <span>Growth Sessions</span></h3>
+        <p class="kvp-t">Live on Zoom every month: the latest software updates, new strategies, and what's working for health clinics right now.</p>
+        <div class="kvp-b">
+          <a class="kvp-cta" href="#audit">Book a free strategy audit</a>
+          <button class="kvp-resume" id="kvpResume">Resume video ▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+  (function(){
+    var v=document.getElementById('kvpVideo'),start=document.getElementById('kvpStart'),
+        over=document.getElementById('kvpOver'),resume=document.getElementById('kvpResume'),
+        kicker=document.getElementById('kvpKicker'),started=false;
+    function show(ended){
+      kicker.textContent=ended?'Thanks for watching':'Included on every plan';
+      resume.textContent=ended?'Watch again ↺':'Resume video ▶';
+      over.hidden=false;
+    }
+    var box=document.getElementById('kvp'),
+        reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function tryPlay(){var p=v.play();if(p&&p.catch)p.catch(function(){box.classList.remove('is-preview');});}
+    // silent looping preview with a "click to listen" prompt; plain play button if motion is reduced or autoplay is blocked
+    v.addEventListener('playing',function(){if(!started)box.classList.add('is-preview');});
+    if(reduce){v.autoplay=false;v.loop=false;v.pause();}
+    else{
+      if(!v.paused)box.classList.add('is-preview');else tryPlay();
+      // only run the preview while it is on screen
+      if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){if(started)return;if(e.isIntersecting)tryPlay();else v.pause();});},{threshold:.25}).observe(box);
+    }
+    // click: restart from the beginning with sound
+    start.addEventListener('click',function(){started=true;box.classList.remove('is-preview');v.loop=false;v.muted=false;v.currentTime=0;v.controls=true;start.hidden=true;v.play();});
+    // any pause (button, click on video, tab switch) shows the Growth Sessions card
+    v.addEventListener('pause',function(){if(started&&!v.seeking&&!v.ended)show(false);});
+    // same card at the end, with a replay button
+    v.addEventListener('ended',function(){if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();show(true);});
+    v.addEventListener('play',function(){over.hidden=true;});
+    v.addEventListener('seeking',function(){over.hidden=true;});
+    resume.addEventListener('click',function(){if(v.ended)v.currentTime=0;v.play();});
+  })();
+  </script>
+
+  <div class="stats">
+    <div><b>24/7</b><span>Calls answered</span></div>
+    <div><b>6 jobs</b><span>One system</span></div>
+    <div><b>1–2 weeks</b><span>To full setup</span></div>
+    <div><b>From £497</b><span>Per month</span></div>
+  </div>
+  <div class="assure"><span>No contracts</span><i>·</i><span>Software access straight away</span><i>·</i><span>24/7 support</span></div>
+</div></header>
+
+<section class="band light" id="platform"><div class="in">
+  <div class="head"><p class="eyebrow">The Kinnly platform</p>
+  <h2>Everything your business needs to grow. <span class="it">One system.</span></h2>
+  <p class="lead">Kinnly generates the enquiry and then handles what happens next, from the campaign that brings a client in to the reminder that brings them back.</p></div>
+  <div class="grid3">
+    <a class="cell" href="ad-studio.html"><div class="num"><span>01</span><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 15l5-4 4 3 3-2 6 4"/></svg></div><h3>Ad Studio &amp; Launcher</h3><p>Create ads for the treatments and services you want more of, and launch them on Facebook, Instagram, Google, TikTok and LinkedIn.</p><span class="more">Learn more →</span></a>
+    <a class="cell" href="landing-pages.html"><div class="num"><span>02</span><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg></div><h3>Landing pages</h3><p>A conversion page built with every campaign, ready on mobile.</p><span class="more">Learn more →</span></a>
+    <a class="cell" href="messaging.html"><div class="num"><span>03</span><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9.5h8M8 12.5h5"/></svg></div><h3>AI messaging</h3><p>Replies by text, website chat, Facebook and Instagram, day or night.</p><span class="more">Learn more →</span></a>
+    <a class="cell" href="receptionist.html"><div class="num"><span>04</span><svg viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg></div><h3>AI receptionist</h3><p>Answers and makes calls round the clock, qualifies callers and books them in.</p><span class="more">Learn more →</span></a>
+    <a class="cell" href="receptionist.html"><div class="num"><span>05</span><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Appointment booking</h3><p>Books straight into the calendar you already use.</p><span class="more">Learn more →</span></a>
+    <a class="cell" href="retention.html"><div class="num"><span>06</span><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.3-5.6"/><path d="M20 4v5h-5"/></svg></div><h3>Retention &amp; rebooking</h3><p>Reminders, aftercare and rebooking nudges that keep clients coming back.</p><span class="more">Learn more →</span></a>
+  </div>
+</div></section>
+
+<section class="band" id="who" style="background:var(--ink)"><div class="in">
+  <div class="head"><p class="eyebrow">Built for your business</p>
+  <h2>One platform. Two <span class="it">specialised</span> experiences.</h2>
+  <p class="lead">The campaigns, the receptionist and the follow-up run on the same platform. What changes is what it knows: your treatments, your workflows and your clients.</p></div>
+  <div class="twin">
+    <div class="pc">
+      <p class="eyebrow dot">Built for health clinics</p>
+      <h3>Fill <span class="it">your diary</span>, not your inbox.</h3>
+      <ul><li>Launch campaigns for the treatments you want to grow.</li><li>Answer and follow up with every enquiry automatically.</li><li>Bring patients back for the next appointment.</li></ul>
+      <p class="built"><b>Built for</b> health and private clinics, physio, chiropractic, osteopathy, dental, optometry, podiatry and more.</p>
+      <a class="btn" href="#audit">Book a free audit</a>
+    </div>
+    <div class="pc">
+      <p class="eyebrow dot">Built for beauty clinics</p>
+      <h3>Turn more enquiries into <span class="it">regulars.</span></h3>
+      <ul><li>Never miss a booking while you are with a client.</li><li>Rebook automatically after every appointment.</li><li>Grow with ads, content and your own courses.</li></ul>
+      <p class="built"><b>Built for</b> medical aesthetics, injectables, laser, regenerative medicine, longevity, hair restoration, cosmetic surgery and more.</p>
+      <a class="btn" href="#audit">Book a free audit</a>
+    </div>
+  </div>
+</div></section>
+
+<section class="jobs" id="how"><div class="in">
+  <div class="head" style="margin-bottom:40px"><p class="eyebrow">How it works</p>
+  <h2>Six jobs. <span class="it">One system.</span></h2>
+  <p class="lead">The AI front desk that runs your business from the first ad to the client who keeps rebooking.</p></div>
+  <nav class="flowline" aria-label="Steps"><a href="#j1">Create</a><i>→</i><a href="#j2">Attract</a><i>→</i><a href="#j3">Capture</a><i>→</i><a href="#j4">Engage</a><i>→</i><a href="#j5">Schedule</a><i>→</i><a href="#j6">Retain</a></nav>
+
+  <!-- 01 CREATE -->
+  <article class="job" id="j1">
+    <div class="media"><div class="frame"><span class="pill">Kinnly</span><div class="screen"><div class="app">
+      <div class="a-top"><span class="a-logo"></span>Ad Studio</div>
+      <div class="a-tabs"><span>Dashboard</span><span class="on">Create ad</span><span>Ad gallery</span><span>Brand</span></div>
+      <div class="a-split" style="grid-template-columns:200px 1fr">
+        <div class="a-side">
+          <div class="a-hint">Click an element to edit <span class="a-mini dk">Save</span></div>
+          <div class="a-row">Headline<i>›</i></div><div class="a-row">Offer<i>›</i></div><div class="a-row">Image<i>›</i></div><div class="a-row">Brand colours<i>›</i></div><div class="a-row">Call to action<i>›</i></div><div class="a-row">Format · 4:5<i>›</i></div>
+          <div class="a-toggle"><span class="on">Looks great</span><span>Needs work</span></div>
+          <div class="a-sub">↻ Create another batch</div>
+        </div>
+        <div class="a-canvas"><div class="ad"><span class="plant"></span><span class="bd"></span><span class="hr"></span><span class="hd"></span><span class="hr" style="clip-path:inset(0 0 72% 0)"></span>
+          <div class="ov"><b>Skin that glows, naturally.</b><span>Skin booster consultations now open. Free skin assessment included.</span><em>Book a free consult →</em><small>LIMITED SPACES THIS MONTH</small></div></div></div>
+      </div>
+      <div class="a-foot"><span class="a-btn">Auto-arrange</span><span class="a-btn dk">Save</span><span class="a-btn">Download this ad</span><span class="a-btn ol">Launch ad</span></div>
+      <span class="rip" style="left:424px;top:366px"></span><svg class="cur" style="left:424px;top:366px"><use href="#cursor"/></svg>
+    </div></div></div></div>
+    <div>
+      <div class="numc">01</div>
+      <p class="lab">Create</p>
+      <h3>Ad creative built for your business</h3>
+      <p class="copy">Use Ad Studio &amp; Launcher to generate creative for the treatments and services you want more of, or start from a proven template and make it yours: colours, offer, images, in seconds.</p>
+      <div class="tags"><span class="tag">Ad Studio &amp; Launcher</span><span class="tag">Image + video</span><span class="tag">Your branding</span></div>
+      <a class="more-l" href="ad-studio.html">Learn more →</a>
+    </div>
+  </article>
+
+  <!-- 02 ATTRACT -->
+  <article class="job" id="j2">
+    <div class="media"><div class="frame"><span class="pill">Kinnly</span><div class="screen"><div class="app" style="background:#f6f5fa">
+      <div class="a-split" style="grid-template-columns:1fr 230px;height:425px;gap:12px;padding:14px">
+        <div class="card" style="padding:12px 16px;display:grid;gap:8px;align-content:start">
+          <b style="font-size:11px">Launch your campaign</b>
+          <div style="text-align:center;display:grid;justify-items:center;gap:2px"><span class="l-ic" style="background:#3d2a8a;color:#fff;width:24px;height:24px">✓</span><b style="font-size:11px">Review &amp; launch</b><span style="font-size:8.5px;color:#8a879d">Check your campaign settings before launching</span></div>
+          <div class="l-rows">
+            <div class="l-row"><span class="l-ic" style="background:#eee9fd;color:#5b34c9">◎</span><div><small>Campaign goal</small><b>Lead form</b></div><u>Edit</u></div>
+            <div class="l-row"><span class="l-ic" style="background:#e7f7ef;color:#1f7a55">£</span><div><small>Daily budget</small><b>£10/day</b></div><u>Edit</u></div>
+            <div class="l-row"><span class="l-ic" style="background:#fdeee9;color:#c4532f">⌖</span><div><small>Target location</small><b>10 miles around your business</b></div><u>Edit</u></div>
+            <div class="l-row"><span class="l-ic" style="background:#eef3fd;color:#2f5cc4">▤</span><div><small>Tracking</small><b>Pixel connected</b></div><u>Edit</u></div>
+            <div class="l-row"><span class="l-ic" style="background:#f3eefd;color:#7a4fc4">↗</span><div><small>Thank-you page</small><b>yourbusiness.co.uk/thank-you</b></div><u>Edit</u></div>
+          </div>
+          <div class="ready">✓ Ready to launch. Your campaign is set up and ready to go live.</div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><span class="a-btn">‹ Previous</span><span class="go">▷ Launch campaign</span></div>
+        </div>
+        <div class="card post" style="align-content:start">
+          <span class="cap">Ad preview</span>
+          <div style="display:flex;gap:7px;align-items:center"><span class="av"></span><div><b style="font-size:10px;display:block">Your Clinic</b><span style="font-size:8px;color:#8a879d">Sponsored</span></div></div>
+          <span style="font-size:9px;color:#4a4760">Thinking about lip filler? Natural results, a free consultation and aftercare included.</span>
+          <div style="height:150px;border-radius:4px;background:linear-gradient(150deg,#2a1f55,#5b34c9 60%,#b9a2ff);position:relative;overflow:hidden">
+            <span style="position:absolute;right:-20px;bottom:-26px;width:120px;height:140px;border-radius:50%;background:#e9cdbd;opacity:.9"></span>
+            <b style="position:absolute;left:10px;top:12px;color:#fff;font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.05">Natural lip<br>enhancement</b>
+            <span style="position:absolute;left:10px;bottom:12px;background:#fff;color:#3d2a8a;font-size:8.5px;font-weight:700;padding:4px 9px;border-radius:4px">Book now »</span>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;background:#f6f5fa;padding:6px 8px;border-radius:4px"><b style="font-size:8.5px">Book your free consultation</b><span class="a-mini">Learn more</span></div>
+          <div style="display:flex;justify-content:space-around;font-size:8.5px;color:#6b6880;border-top:1px solid #eceaf3;padding-top:6px"><span>Like</span><span>Comment</span><span>Share</span></div>
+        </div>
+      </div>
+      <span class="rip" style="left:388px;top:396px"></span><svg class="cur" style="left:388px;top:396px"><use href="#cursor"/></svg>
+    </div></div></div></div>
+    <div>
+      <div class="numc">02</div>
+      <p class="lab">Attract</p>
+      <h3>Ads that fill your diary</h3>
+      <p class="copy">Launch proven campaigns on Facebook, Instagram, Google, TikTok and LinkedIn in a few clicks. Pre-built creative for your services. No agency retainer, no waiting weeks for artwork.</p>
+      <div class="tags"><span class="tag">Few-click launch</span><span class="tag">5 ad platforms</span><span class="tag">Ad Studio &amp; Launcher</span></div>
+      <a class="more-l" href="ad-studio.html#launch">Learn more →</a>
+    </div>
+  </article>
+
+  <!-- 03 CAPTURE -->
+  <article class="job" id="j3">
+    <div class="media"><div class="frame"><span class="pill">Kinnly</span><div class="screen"><div class="app">
+      <div class="a-split" style="grid-template-columns:1fr 1fr;height:425px">
+        <div class="lp-side">
+          <div style="display:flex;justify-content:flex-end;gap:6px"><span class="a-btn" style="background:#fff">Save draft</span><span class="a-mini dk" style="padding:6px 10px">Publish</span></div>
+          <div class="lp-pub"><span>✓ PUBLISHED · LIVE AT yourbusiness.co.uk/skin</span><span><span class="a-mini" style="background:#fff;color:#4a4760">Copy</span> <span class="a-mini dk">Open ↗</span></span></div>
+          <div class="lp-pub" style="background:#f3f0fd;border-color:#dcd3fa;color:#3d2a8a"><span>✓ Loaded business: Your Clinic</span></div>
+          <div class="card" style="padding:9px;display:grid;gap:6px"><span class="cap">Quick start</span><b style="font-size:10px">Auto-fill from your website</b><div class="inp"><span>https://yourbusiness.co.uk</span><i></i></div></div>
+          <div class="chips"><span class="cap" style="margin-right:4px">Template</span><span>Classic</span><span class="on">Aesthetics</span><span>Beauty</span><span>Physio</span><span>Wellness</span></div>
+          <div class="card"><div class="a-row">Customisations<i>›</i></div><div class="a-row">Brand colours<i>›</i></div><div class="a-row">SEO &amp; sharing<i>Google + social ›</i></div><div class="a-row" style="border:0">Tracking &amp; analytics<i>›</i></div></div>
+        </div>
+        <div class="lp-prev">
+          <div class="lp-bar">Live preview<span><span class="on">LANDING</span><span>THANK YOU</span><span>MOBILE</span></span></div>
+          <div class="phone">
+            <b style="color:var(--accent-d);font-size:11px">Your Clinic</b>
+            <span style="justify-self:start;background:#fff1de;color:#a5621a;font-size:8px;font-weight:700;padding:3px 8px;border-radius:999px">Free consultation</span>
+            <h5>Book Your Free Skin Consultation</h5>
+            <span style="font-size:9px;color:#6b6880">Includes a full skin assessment and a personalised treatment plan.</span>
+            <span class="chk">No-pressure consultation</span><span class="chk">Same-week appointments available</span><span class="chk">Aftercare included</span>
+            <div class="offer"><b>£0</b><span style="font-size:8.5px;color:#4a4760"><b style="font-size:9px;color:#1b1830">Free assessment</b><br>Pay nothing to find out what suits you</span></div>
+            <span class="go" style="justify-content:center">Claim my free consultation</span>
+          </div>
+        </div>
+      </div>
+      <span class="rip" style="left:298px;top:197px"></span><svg class="cur" style="left:298px;top:197px"><use href="#cursor"/></svg>
+    </div></div></div></div>
+    <div>
+      <div class="numc">03</div>
+      <p class="lab">Capture</p>
+      <h3>Every click gets somewhere to land</h3>
+      <p class="copy">A conversion page is created with the campaign, built for that treatment or service and ready on mobile. The ad and the page go live together.</p>
+      <div class="tags"><span class="tag">Auto-created</span><span class="tag">Built per service</span><span class="tag">Landing pages</span></div>
+      <a class="more-l" href="landing-pages.html">Learn more →</a>
+    </div>
+  </article>
+
+  <!-- 04 ENGAGE -->
+  <article class="job" id="j4">
+    <div class="media"><div class="frame"><span class="pill">Kinnly</span><div class="screen"><div class="app">
+      <div class="a-top"><span class="a-logo"></span>Conversations</div>
+      <div class="a-split" style="grid-template-columns:210px 1fr;height:387px">
+        <div class="inbox-l">
+          <div class="chips" style="padding:9px 12px;border-bottom:1px solid #f1f0f6"><span class="on">All</span><span>Unread</span><span>AI handled</span></div>
+          <div class="ib on"><span class="av"></span><div style="min-width:0"><b>Sarah M.<span class="ch">SMS</span></b><span>Thursday 10:30 please</span></div><small>now</small></div>
+          <div class="ib"><span class="av" style="background:linear-gradient(135deg,#7fd1b9,#2f5cc4)"></span><div style="min-width:0"><b>Priya K.<span class="ch">INSTAGRAM</span></b><span>How long does it last?</span></div><small>4m</small></div>
+          <div class="ib"><span class="av" style="background:linear-gradient(135deg,#f5c48a,#c4532f)"></span><div style="min-width:0"><b>James T.<span class="ch">WEB CHAT</span></b><span>Do you do evenings?</span></div><small>12m</small></div>
+          <div class="ib"><span class="av" style="background:linear-gradient(135deg,#d1c4ff,#7a4fc4)"></span><div style="min-width:0"><b>Amira H.<span class="ch">FACEBOOK</span></b><span>Booked ✓ Fri 09:00</span></div><small>1h</small></div>
+        </div>
+        <div class="thread">
+          <div class="th-h"><b style="font-size:11px">Sarah M. <span class="ch">SMS</span></b><span class="sw"><i></i>AI assistant on</span></div>
+          <div class="msgs">
+            <div class="m c">Hi, saw your ad for skin boosters. Do you have anything this week?</div>
+            <div class="m a">Hi Sarah! Yes, we have a few free consultation slots. Which works best?<div class="slots"><span class="on">Thu 10:30</span><span>Thu 14:15</span><span>Fri 09:00</span></div></div>
+            <div class="m c">Thursday 10:30 please</div>
+            <div class="m a">You're booked ✓ Thursday at 10:30. We'll text you a reminder the day before.</div>
+          </div>
+          <div class="cmpz"><span>AI is replying…</span><span>Send ↵</span></div>
+        </div>
+      </div>
+      <span class="rip" style="left:450px;top:212px"></span><svg class="cur" style="left:450px;top:212px"><use href="#cursor"/></svg>
+    </div></div></div></div>
+    <div>
+      <div class="numc">04</div>
+      <p class="lab">Engage</p>
+      <h3>Every lead gets an answer. Instantly.</h3>
+      <p class="copy">Two-way text, website chat, Facebook and Instagram are all handled by the same AI assistant. It answers questions, qualifies enquiries, offers available times and keeps the conversation moving without your team touching it.</p>
+      <div class="tags"><span class="tag">Two-way SMS</span><span class="tag">Web + social</span><span class="tag">AI messaging</span></div>
+      <a class="more-l" href="messaging.html">Learn more →</a>
+    </div>
+  </article>
+
+  <!-- 05 SCHEDULE -->
+  <article class="job" id="j5">
+    <div class="media"><div class="frame" style="padding:0;overflow:hidden">
+      <div class="callv" style="border-radius:22px" aria-label="Demo AI receptionist call">
+        <div class="cv-h"><span class="lg"></span><div><b>Health clinics: this is what an AI receptionist sounds like</b><span>Kinnly</span></div></div>
+        <div class="wave" id="wave"></div>
+        <button class="play" id="callplay" aria-label="Play the AI receptionist call"></button>
+        <div class="prog"><i id="callprog"></i></div>
+        <audio id="callaudio" src="kinnly-ai-call.mp3" preload="metadata"></audio>
+        <div class="sub" id="callsub" aria-live="off"><em>AI receptionist · 21:47</em><span>Good evening, Willow Health Clinic, you're speaking to Ava. How can I help?</span></div>
+      </div>
+    </div></div>
+    <div>
+      <div class="numc">05</div>
+      <p class="lab">Schedule</p>
+      <h3>From conversation to calendar.</h3>
+      <p class="copy">Your AI receptionist answers 24/7 in natural conversation, qualifies the caller and books the appointment straight into your calendar. When a caller needs a person, it transfers them to your team.</p>
+      <div class="tags"><span class="tag">24/7 coverage</span><span class="tag">Calendar sync</span><span class="tag">Live transfer</span></div>
+      <a class="more-l" href="receptionist.html">Learn more →</a>
+    </div>
+  </article>
+
+  <!-- 06 RETAIN -->
+  <article class="job" id="j6">
+    <div class="media"><div class="frame"><span class="pill">Kinnly</span><div class="screen"><div class="app">
+      <div class="a-top" style="justify-content:space-between"><span style="display:flex;gap:8px;align-items:center"><span class="a-logo"></span>Automations · Rebooking</span><span class="sw"><i></i>Active</span></div>
+      <div class="a-split" style="grid-template-columns:1fr 200px;height:387px">
+        <div class="flowc">
+          <div class="wire" style="left:139px;top:52px;width:2px;height:206px"></div>
+          <div class="wire" style="left:95px;top:258px;width:196px;height:2px"></div>
+          <div class="wire" style="left:95px;top:258px;width:2px;height:40px"></div>
+          <div class="wire" style="left:291px;top:258px;width:2px;height:40px"></div>
+          <div class="node" style="left:45px;top:16px"><span class="l-ic" style="background:#eee9fd;color:#5b34c9">⚡</span><div><small>Trigger</small><b>Appointment completed</b></div></div>
+          <div class="node" style="left:45px;top:72px"><span class="l-ic" style="background:#f3f2f8;color:#6b6880">◷</span><div><small>Wait</small><b>5 weeks</b></div></div>
+          <div class="node" style="left:45px;top:128px"><span class="l-ic" style="background:#e7f7ef;color:#1f7a55">✉</span><div><small>Send SMS</small><b>Rebooking reminder</b></div></div>
+          <div class="node" style="left:45px;top:184px"><span class="l-ic" style="background:#fdeee9;color:#c4532f">?</span><div><small>Condition</small><b>Booked again?</b></div></div>
+          <span class="br" style="left:104px;top:268px;background:#e7f7ef;color:#1f7a55">Yes</span>
+          <span class="br" style="left:300px;top:268px;background:#fdeee9;color:#c4532f">No</span>
+          <div class="node" style="left:10px;top:298px;width:170px"><span class="l-ic" style="background:#fff4de;color:#a5621a">★</span><div><small>Send SMS</small><b>Ask for a Google review</b></div></div>
+          <div class="node" style="left:206px;top:298px;width:170px"><span class="l-ic" style="background:#eee9fd;color:#5b34c9">☎</span><div><small>After 3 days</small><b>AI receptionist calls</b></div></div>
+        </div>
+        <div class="rside">
+          <span class="cap">SMS preview</span>
+          <div class="sms">Hi Sarah, it's been 5 weeks since your skin booster. Ready for your top-up? Reply YES and we'll find you a time.</div>
+          <div class="sms" style="background:#3d2a8a;color:#fff;border-radius:12px 12px 3px 12px;justify-self:end">YES</div>
+          <div class="sms">Lovely! I can do Tue 11:00 or Wed 16:30.</div>
+          <div class="card" style="padding:8px 10px;display:grid;gap:6px;margin-top:4px"><span class="cap">Also running</span><span style="font-size:9.5px">Aftercare check-in · day 2</span><span style="font-size:9.5px">No-show follow-up</span><span style="font-size:9.5px">Birthday offer</span></div>
+        </div>
+      </div>
+      <span class="rip" style="left:150px;top:220px"></span><svg class="cur" style="left:150px;top:220px"><use href="#cursor"/></svg>
+    </div></div></div></div>
+    <div>
+      <div class="numc">06</div>
+      <p class="lab">Retain</p>
+      <h3>Clients who come back. Automatically.</h3>
+      <p class="copy">Most businesses lose clients between appointments, not at the front door. Kinnly sends rebooking reminders, aftercare check-ins and review requests on autopilot, and calls the clients who go quiet.</p>
+      <div class="tags"><span class="tag">Rebooking</span><span class="tag">Aftercare</span><span class="tag">Reviews</span></div>
+      <a class="more-l" href="retention.html">Learn more →</a>
+    </div>
+  </article>
+</div></section>
+
+<section class="band dark2" id="why"><div class="in">
+  <div class="head"><p class="eyebrow">The cost of the old way</p>
+  <h2>What you're paying your suppliers <span class="it">vs. Kinnly.</span></h2>
+  <p class="lead">Advertising, follow-up, call answering, landing pages and retention are usually bought as separate services. Here is what that stack looks like.</p></div>
+  <div class="cmp">
+    <div class="r"><div></div><div>Your agency &amp; tools</div><div>Kinnly</div></div>
+    <div class="r"><div>Ad management</div><div>Agency retainer</div><div class="y">Built in</div></div>
+    <div class="r"><div>Landing pages</div><div>Paid per page</div><div class="y">Included</div></div>
+    <div class="r"><div>Lead follow-up</div><div>By hand, when there's time</div><div class="y">AI messaging</div></div>
+    <div class="r"><div>Receptionist</div><div>Missed after hours</div><div class="y">AI receptionist, 24/7</div></div>
+    <div class="r"><div>Rebooking</div><div>Rarely done</div><div class="y">Automatic</div></div>
+    <div class="r"><div>Contract</div><div>Often 12 months</div><div class="y">Cancel anytime</div></div>
+  </div>
+  <p class="note">Add your real supplier costs per row for a full £ comparison. Kinnly from £497/month.</p>
+  <div style="text-align:center;margin-top:28px"><a class="btn" href="#audit">Book a free strategy audit</a></div>
+</div></section>
+
+<!-- Client proof hidden until real testimonials exist. To show again: remove hidden and display:none. -->
+
+
+<section class="band light" id="pricing"><div class="in">
+  <div class="head" style="margin-bottom:0"><p class="eyebrow">Pricing</p>
+  <h2>Plans from <span class="it">£497 a month.</span></h2>
+  <p class="lead">Two plans, monthly or annual, with free onboarding on annual plans and Monthly Growth Sessions on every plan.</p>
+  <a class="btn" href="pricing.html" style="margin-top:8px">See plans and pricing</a></div>
+</div></section>
+
+<section class="band" id="audit" style="background:var(--ink)"><div class="in audit">
+  <p class="eyebrow dot">Where we start</p>
+  <h2>A free 1:1 <span class="it">marketing strategy audit.</span></h2>
+  <p class="lead">We look at where your clients come from, where they go quiet, and what to fix first. You keep the plan whether you join or not.</p>
+  <iframe src="https://api.leadconnectorhq.com/widget/booking/5ly1UlyhbvU4sKz6tDcd" title="Book your free Growth Audit" style="width:100%;min-height:720px;border:0;border-radius:18px;background:#fff" id="kinnly-growth-audit"></iframe><script src="https://link.msgsndr.com/js/form_embed.js"></script>
+</div></section>
+
+<footer style="padding-block:56px 32px"><div class="in" style="display:block">
+  <div class="fgrid">
+    <div><a class="logo" href="#top" style="display:flex"><img src="kinnly-logo-white.svg?v=3" alt="Kinnly" width="123" height="30"></a><p>The AI front desk and growth platform for health clinics, beauty clinics and appointment-based businesses.</p></div>
+    <div><b>Features</b><a href="receptionist.html">AI Receptionist</a><a href="messaging.html">AI Messaging</a><a href="ad-studio.html">Ad Studio &amp; Launcher</a><a href="landing-pages.html">Landing Pages</a><a href="local-seo.html">Local SEO</a><a href="retention.html">Retention</a><a href="growth-sessions.html">Growth Sessions</a></div>
+    <div><b>Company</b><a href="#top">Home</a><a href="pricing.html">Pricing</a><a href="#audit">Book a free audit</a></div>
+    <div><b>Support</b><a href="#audit">Contact us</a><a href="growth-sessions.html">Growth Sessions</a><a href="affiliate.html">Affiliate programme</a></div>
+  </div>
+  <div class="legal"><span>© 2026 Kinnly · A Simple Software Solutions brand</span><span><a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="data.html">Data</a></span></div>
+</div></footer>
+
+<script>
+(function(){
+  // scale each 680x425 product screen to its frame, like a screen recording
+  var screens=document.querySelectorAll('.screen');
+  function fit(el){el.style.setProperty('--s',el.clientWidth/680)}
+  if('ResizeObserver' in window){var ro=new ResizeObserver(function(es){es.forEach(function(e){fit(e.target)})});screens.forEach(function(s){ro.observe(s)})}
+  else{screens.forEach(fit);window.addEventListener('resize',function(){screens.forEach(fit)})}
+  // call waveform
+  var w=document.getElementById('wave'),n=72,h='';
+  for(var i=0;i<n;i++){var x=i/n,env=.25+.75*Math.abs(Math.sin(x*Math.PI*2.2))*(.55+.45*Math.sin(x*17)),hh=Math.max(10,Math.round(env*100));h+='<i style="--h:'+hh+'%;--d:-'+(i%9)*.17+'s"></i>'}
+  w.innerHTML=h;
+  // demo call: audio + captions synced to playback
+  var cues=[{"s": "a", "t": 0.3, "x": "Good evening, Willow Health Clinic, you're speaking to Ava. How can I help?"}, {"s": "c", "t": 3.89, "x": "Hi there, is it possible I can speak to a physio, please?"}, {"s": "a", "t": 7.01, "x": "Of course. Can I first take your name, and what you're calling about today?"}, {"s": "c", "t": 10.87, "x": "Yeah, my name's James Carter. I've done something to my lower back and I really can't bend over, and I'm in a lot of pain."}, {"s": "a", "t": 17.84, "x": "Oh no, that doesn't sound fun at all. Well, let's see how we can get you sorted, James."}, {"s": "a", "t": 22.28, "x": "Our physios are with patients at the moment, so they can't come to the phone,"}, {"s": "a", "t": 26.22, "x": "but I can get you booked in to see one of them. What days would suit you?"}, {"s": "c", "t": 30.45, "x": "When's the soonest I can come in?"}, {"s": "a", "t": 32.72, "x": "Let me have a look…"}, {"s": "a", "t": 34.06, "x": "The earliest I've got is Thursday at half five, or Friday morning at nine."}, {"s": "c", "t": 39.77, "x": "Is it possible you have anything sooner than that?"}, {"s": "a", "t": 42.31, "x": "Unfortunately, that's the earliest we have available."}, {"s": "a", "t": 44.78, "x": "But if we get any cancellations before then, I'll get in touch with you straight away."}, {"s": "c", "t": 49.29, "x": "Ah, okay then, that's fine. I mean, I guess it's gonna have to do Thursday at half five."}, {"s": "a", "t": 53.91, "x": "Perfect. And what's the best mobile number to reach you on?"}, {"s": "c", "t": 57.16, "x": "Yeah, it's 07700 ••• •••"}, {"s": "a", "t": 64.23, "x": "Lovely. You're all booked in for Thursday at half five."}, {"s": "a", "t": 67.11, "x": "I'll send you a text to confirm now, and a reminder the day before."}, {"s": "c", "t": 71.13, "x": "Brilliant. Thank you. Thank you very much."}, {"s": "a", "t": 73.95, "x": "You're very welcome, James. Take it easy on that back, and we'll see you Thursday. Bye now!"}, {"s": "c", "t": 79.64, "x": "Bye now."}];
+  var au=document.getElementById('callaudio'),pl=document.getElementById('callplay'),box=pl.closest('.callv'),sub=document.getElementById('callsub'),pr=document.getElementById('callprog'),cur=-1;
+  function idle(){sub.className='sub idle';sub.innerHTML='<em>Demo call \u00b7 1:21</em><span>Press play to hear a physio appointment being booked</span>';cur=-1}
+  function show(i){if(i===cur)return;cur=i;var c=cues[i];sub.className='sub';sub.innerHTML='<em class="'+(c.s==='c'?'caller':'')+'">'+(c.s==='c'?'Caller':'AI receptionist \u00b7 21:47')+'</em><span>'+c.x+'</span>'}
+  idle();
+  pl.addEventListener('click',function(){if(au.paused){var p=au.play();if(p&&p.catch)p.catch(function(){})}else au.pause()});
+  au.addEventListener('play',function(){box.classList.add('on');pl.setAttribute('aria-label','Pause the call')});
+  au.addEventListener('pause',function(){box.classList.remove('on');pl.setAttribute('aria-label','Play the AI receptionist call')});
+  au.addEventListener('ended',function(){au.currentTime=0;idle();pr.style.width='0'});
+  au.addEventListener('timeupdate',function(){var t=au.currentTime,i;for(i=cues.length-1;i>=0;i--){if(t>=cues[i].t-.15){show(i);break}}if(au.duration)pr.style.width=(t/au.duration*100)+'%'});
+})();
+</script>
+<script>document.addEventListener('click',function(e){document.querySelectorAll('details.dd[open]').forEach(function(d){if(!d.contains(e.target))d.removeAttribute('open')})});</script>
+
+<script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b1d62680101dca0e451f432"></script>
+</body>
+</html>

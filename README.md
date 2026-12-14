@@ -1,5 +1,3 @@
 # Kinnly
 
-Website for Kinnly, a managed CRM, booking and automation service for appointment-based businesses.
-
-Single-file site: `index.html`.
+Website for kinnly.uk. The pages are in `public/`. Pushing to `live-site` publishes once Cloudflare is connected to this repository.
