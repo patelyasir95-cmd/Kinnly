@@ -29,5 +29,7 @@
   var c=read();
   if(c==='yes')load();else if(c!=='no')banner();
   var legal=document.querySelector('footer .legal span:last-child')||document.querySelector('footer');
-  if(legal){var a=document.createElement('a');a.href='#';a.textContent='Cookie settings';a.onclick=function(e){e.preventDefault();banner()};legal.appendChild(document.createTextNode(' · '));legal.appendChild(a)}
+  var a=document.createElement('a');a.href='#';a.textContent='Cookie settings';a.onclick=function(e){e.preventDefault();banner()};
+  if(legal){legal.appendChild(document.createTextNode(' · '));legal.appendChild(a)}
+  else{a.style.cssText='display:block;text-align:center;padding:14px 14px 90px;font:13px sans-serif;color:inherit;opacity:.7';document.body.appendChild(a)}
 })();
