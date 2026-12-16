@@ -26,6 +26,9 @@
     });
     document.body.appendChild(d);
   }
+  // /booked (shown after a calendar booking) tells the landing page to record the booking.
+  var booked=false;
+  window.addEventListener('message',function(e){if(!booked&&e.origin===location.origin&&e.data==='kinnly-booked'&&window.fbq){booked=true;fbq('track','Schedule')}});
   var c=read();
   if(c==='yes')load();else if(c!=='no')banner();
   var legal=document.querySelector('footer .legal span:last-child')||document.querySelector('footer');
