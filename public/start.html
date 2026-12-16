@@ -35,23 +35,24 @@
 .stick{display:none}
 @media(max-width:860px){.nav .btn{display:inline-flex;padding:9px 16px;font-size:.85rem}.top .btn{width:100%;justify-content:center}.vs span{font-size:.8rem;padding:12px 5px}
 .stick{display:block;position:fixed;left:12px;right:88px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:30;transition:opacity .2s}.stick .btn{width:100%;justify-content:center}.stick.off{opacity:0;pointer-events:none}}
+#quiz{scroll-margin-top:80px}.qh{color:var(--mut-l);font-size:.88rem;margin:-6px 0 8px}[hidden]{display:none!important}
 </style></head>
 <body>
-<div class="nav"><div class="in"><span class="logo"><img src="kinnly-logo-white.svg?v=3" alt="Kinnly" width="123" height="30"></span><a class="btn" href="#audit">Book demo</a></div></div>
+<div class="nav"><div class="in"><span class="logo"><img src="kinnly-logo-white.svg?v=3" alt="Kinnly" width="123" height="30"></span><a class="btn" href="#quiz">Book demo</a></div></div>
 <header class="top hx" id="top"><div class="in"><div class="col">
 <span class="flag">🔥 Paying an agency £3,000 a month for this?</span>
 <h1>New Clients Without a Marketing Agency. <span style="white-space:nowrap">Money-Back</span> <span class="it">Guaranteed</span></h1>
 <p class="lead">Kinnly runs your ads, calls and texts every new lead and books clients for health and beauty clinics. No contracts on monthly plans.</p>
 <div class="proof"><b>24/7</b> answering and follow-up, so an evening enquiry isn't left until morning</div>
-<a class="btn" href="#audit">Book my free demo →</a>
-<div class="quiz" id="quiz"><div class="bars"><i class="on"></i><i></i><i></i><i></i></div><h3 id="qq">Are you doing any marketing for your clinic right now?</h3><div id="qa"></div></div>
+<a class="btn" href="#quiz">Book my free demo →</a>
+<div class="quiz" id="quiz"><div class="bars"><i class="on"></i><i></i><i></i><i></i></div><h3 id="qq">Are you doing any marketing for your clinic right now?</h3><p class="qh" id="qh" hidden></p><div id="qa"></div><div id="cal" hidden><p class="qh">By booking, you agree that Charlotte, our AI assistant, may ring you so you can see how it works.</p><iframe data-src="https://api.leadconnectorhq.com/widget/booking/5ly1UlyhbvU4sKz6tDcd" title="Book your free demo" style="width:100%;min-height:720px;border:0;display:block" id="kinnly-growth-audit"></iframe></div></div>
 <p class="under"><b>No contracts on monthly plans.</b> 30-day money-back guarantee. Cancel anytime.</p>
 </div></div></header>
 <section class="band lpb light"><div class="in"><p class="eyebrow">The agency question</p><h2>What you're paying your agency <span class="it">vs. Kinnly</span></h2>
 <p class="lead" style="margin:0 auto">An agency often bills you for each of these. Kinnly puts them in one system.</p>
 <div class="vs"><div><span></span><span>Your agency</span><span>Kinnly</span></div><div><span>Ad creative</span><span>Often extra</span><span>✓ Included</span></div><div><span>Meta & Google ads</span><span>Monthly retainer</span><span>✓ Set up and run</span></div><div><span>Local SEO</span><span>Separate fee</span><span>✓ On Premium</span></div><div><span>Lead follow-up</span><span>Left to your team</span><span>✓ AI calls and texts</span></div><div><span>Receptionist</span><span>Not offered</span><span>✓ AI voice</span></div><div><span>Booking & reminders</span><span>Not offered</span><span>✓ Included</span></div><div><span>Contract</span><span>Often 12 months</span><span>Cancel anytime*</span></div></div>
 <p style="font-size:.8rem;margin-top:10px;color:var(--mut-l)">*Monthly plans. Ad spend and AI call and text usage are billed separately.</p>
-<a class="btn" href="#audit">Book a demo →</a></div></section>
+<a class="btn" href="#quiz">Book a demo →</a></div></section>
 <section class="band lpb"><div class="in"><p class="eyebrow">Hear it for yourself</p><h2>Everything after <span class="it">the lead</span></h2>
 <div class="demo"><div class="callv" style="border-radius:22px" aria-label="Demo AI receptionist call">
         <div class="cv-h"><span class="lg"></span><div><b>Health clinics: this is what an AI receptionist sounds like</b><span>Kinnly</span></div></div>
@@ -62,7 +63,7 @@
         <div class="sub" id="callsub" aria-live="off"><em>AI receptionist · 21:47</em><span>Good evening, Willow Health Clinic, you're speaking to Ava. How can I help?</span></div>
       </div>
     <span class="demo-tag">Press play · Demo call with example details</span></div>
-<a class="btn" href="#audit">Book a demo →</a></div></section>
+<a class="btn" href="#quiz">Book a demo →</a></div></section>
 <section class="band lpb" style="padding-top:0"><div class="in"><div class="gbox"><h2>30-Day Money-Back <span class="it">Guarantee</span></h2>
 <p>If you're not happy in your first 30 days, email support@kinnly.uk and we'll refund your plan and setup fees. Ad spend and usage charges aren't refunded. <a href="terms.html#guarantee">Terms</a></p>
 <div class="ok"><span>Plan and setup refunded</span><span>Email to cancel</span><span>New customers</span></div></div></div></section>
@@ -79,15 +80,23 @@
 <h2>Stop paying £3,000 a month for something <span class="it">AI does better.</span></h2>
 <p class="lead" style="margin:14px auto 0">Book a demo. See Kinnly in action. No pressure.</p>
 <ul class="get"><li>Live walkthrough of the platform</li><li>Hear the AI receptionist and lead follow-up</li><li>See where your enquiries are slipping away</li><li>A plan recommendation for your clinic</li></ul>
-<p class="lead" style="margin:22px auto 16px;font-size:.9rem">By booking, you agree that Charlotte, our AI assistant, may ring you so you can see how it works.</p>
-<iframe src="https://api.leadconnectorhq.com/widget/booking/5ly1UlyhbvU4sKz6tDcd" title="Book your free Growth Audit" style="width:100%;min-height:720px;border:0;border-radius:18px;background:#fff" id="kinnly-growth-audit"></iframe><script src="https://link.msgsndr.com/js/form_embed.js"></script>
+<a class="btn" href="#quiz">Book my free demo →</a>
 </div></section>
 <div class="foot"><div class="in">© 2026 Kinnly · A Simple Software Solutions brand · <a href="privacy.html">Privacy</a> · <a href="terms.html">Terms</a> · <a href="data.html">Data</a><br>This site is not part of or endorsed by Facebook or Meta.</div></div>
-<div class="stick" id="stick"><a class="btn" href="#audit">Book my free demo</a></div>
+<div class="stick" id="stick"><a class="btn" href="#quiz">Book my free demo</a></div>
 <script src="site.js?v=2"></script>
-<script>(function(){var Q=[["Are you doing any marketing for your clinic right now?",["Yes, through an agency","Yes, I do it in-house","No, not right now","I've never done marketing"]],["What type of business do you run?",["Health clinic","Dental practice","Aesthetics or beauty","Something else"]],["What happens to calls you can't answer?",["Voicemail","We ring back when we can","Someone always answers","Not sure"]],["How many new clients do you want each month?",["1 to 10","11 to 30","31 or more","Not sure yet"]]],n=0,b=document.querySelectorAll('.bars i'),a=document.getElementById('qa'),h=document.getElementById('qq');function r(){h.textContent=Q[n][0];a.textContent='';Q[n][1].forEach(function(t){var e=document.createElement('button');e.type='button';e.textContent=t;e.onclick=function(){n++;if(n<Q.length){b[n].className='on';r()}else{h.textContent='Great. Pick a time for your free demo below.';a.textContent='';document.getElementById('audit').scrollIntoView()}};a.appendChild(e)})}r()})()</script>
+<script>(function(){
+var Q={marketing:["Are you doing any marketing for your clinic right now?",["Yes, through an agency","Yes, I do it in-house","No, not right now","I've never done marketing"]],
+locations:["How many locations do you have?",["One location","2 to 5 locations","More than 5 locations"]],
+monthly_revenue:["What's your current monthly revenue?",["\u00a30 to \u00a310k a month","\u00a310k to \u00a350k a month","\u00a350k to \u00a3100k a month","\u00a3100k to \u00a3250k a month","More than \u00a3250k a month"],"If you have more than one location, use your highest-earning one."],
+open_status:["Is your clinic open and seeing clients?",["Yes, we're open","No, not open yet"]],
+can_invest:["Can you invest up to \u00a31,000 a month in your marketing?",["Yes","No"]]},
+A={},k='marketing',n=0,bars=document.querySelectorAll('.bars i'),a=document.getElementById('qa'),h=document.getElementById('qq'),help=document.getElementById('qh'),card=document.getElementById('quiz');
+function next(){if(k=='marketing')return'locations';if(k=='locations')return'monthly_revenue';if(k=='monthly_revenue')return A[k]==Q[k][1][0]?'open_status':null;if(k=='open_status')return A[k]==Q[k][1][0]?'can_invest':null;return null}
+function done(){h.textContent='Pick a time for your free demo';help.hidden=true;a.textContent='';bars.forEach(function(b){b.className='on'});var f=document.getElementById('kinnly-growth-audit');f.src=f.getAttribute('data-src')+'?'+new URLSearchParams(A);document.getElementById('cal').hidden=false;var e=document.createElement('script');e.src='https://link.msgsndr.com/js/form_embed.js';document.body.appendChild(e);card.scrollIntoView()}
+function r(){var q=Q[k];h.textContent=q[0];help.hidden=!q[2];help.textContent=q[2]||'';a.textContent='';bars.forEach(function(b,i){b.className=i<=Math.min(n,3)?'on':''});q[1].forEach(function(t){var e=document.createElement('button');e.type='button';e.textContent=t;e.onclick=function(){A[k]=t;var x=next();if(x){k=x;n++;r();card.scrollIntoView({block:'nearest'})}else done()};a.appendChild(e)})}r()})()</script>
 
-<script>(function(){var s=document.getElementById('stick'),a=document.getElementById('audit'),h=document.querySelector('.hx .btn');function u(){var r=a.getBoundingClientRect(),v=innerHeight;s.classList.toggle('off',(r.top<v&&r.bottom>0)||h.getBoundingClientRect().bottom>0)}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})()</script>
+<script>(function(){var s=document.getElementById('stick'),a=document.getElementById('quiz'),h=document.querySelector('.hx .btn');function u(){var r=a.getBoundingClientRect(),v=innerHeight;s.classList.toggle('off',(r.top<v&&r.bottom>0)||h.getBoundingClientRect().bottom>0)}addEventListener('scroll',u,{passive:true});addEventListener('resize',u);u()})()</script>
 <script src="https://widgets.leadconnectorhq.com/loader.js" data-resources-url="https://widgets.leadconnectorhq.com/chat-widget/loader.js" data-widget-id="6b1d62680101dca0e451f432"></script>
 <script src="consent.js?v=1"></script>
 </body></html>
