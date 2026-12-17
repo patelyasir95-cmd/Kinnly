@@ -394,67 +394,16 @@ a.cell:hover{background:#faf9fd}
 </div></div>
 
 <header class="hero" id="top"><div class="in">
-  <p class="eyebrow dot">AI for health clinics, beauty &amp; appointment businesses</p>
-  <h1>One AI platform to book, convert and <span class="it">keep more clients.</span></h1>
-  <p class="lead"><b>Launch proven campaigns in minutes.</b> Kinnly captures every enquiry, follows up instantly, books appointments and brings clients back between visits. All from one system.</p>
+  <p class="eyebrow dot">For private health clinics</p>
+  <h1>Booked consultations, <span class="it">done for you.</span></h1>
+  <p class="lead"><b>We run your ads and chase every enquiry.</b> Kinnly books consultations into your diary, reminds patients and asks for the review.</p>
   <a class="btn" href="#audit">Book a free strategy audit</a>
-
-  <!-- ===== Kinnly hero video player ===== -->
-  <div class="kvp" id="kvp">
-    <video id="kvpVideo" playsinline muted autoplay loop preload="metadata" poster="hero-poster.jpg">
-      <source src="hero.mp4" type="video/mp4">
-    </video>
-    <button class="kvp-start" id="kvpStart" aria-label="Play video with sound"><span class="kvp-unmute" aria-hidden="true"><svg viewBox="0 0 24 24" width="34" height="34" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a10 10 0 0 1 0 14"/></svg><b>Your video is playing</b><small>Click to listen</small></span><span class="kvp-play" aria-hidden="true"></span><span class="kvp-cap">Watch: fill your diary without a marketing agency</span></button>
-    <div class="kvp-over" id="kvpOver" hidden>
-      <div class="kvp-card" role="dialog" aria-labelledby="kvpTitle">
-        <p class="kvp-k" id="kvpKicker">Included on every plan</p>
-        <h3 id="kvpTitle">Monthly Kinnly <span>Growth Sessions</span></h3>
-        <p class="kvp-t">Live on Zoom every month: the latest software updates, new strategies, and what's working for health clinics right now.</p>
-        <div class="kvp-b">
-          <a class="kvp-cta" href="#audit">Book a free strategy audit</a>
-          <button class="kvp-resume" id="kvpResume">Resume video ▶</button>
-        </div>
-      </div>
-    </div>
-  </div>
-  <script>
-  (function(){
-    var v=document.getElementById('kvpVideo'),start=document.getElementById('kvpStart'),
-        over=document.getElementById('kvpOver'),resume=document.getElementById('kvpResume'),
-        kicker=document.getElementById('kvpKicker'),started=false;
-    function show(ended){
-      kicker.textContent=ended?'Thanks for watching':'Included on every plan';
-      resume.textContent=ended?'Watch again ↺':'Resume video ▶';
-      over.hidden=false;
-    }
-    var box=document.getElementById('kvp'),
-        reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    function tryPlay(){var p=v.play();if(p&&p.catch)p.catch(function(){box.classList.remove('is-preview');});}
-    // silent looping preview with a "click to listen" prompt; plain play button if motion is reduced or autoplay is blocked
-    v.addEventListener('playing',function(){if(!started)box.classList.add('is-preview');});
-    if(reduce){v.autoplay=false;v.loop=false;v.pause();}
-    else{
-      if(!v.paused)box.classList.add('is-preview');else tryPlay();
-      // only run the preview while it is on screen
-      if('IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){if(started)return;if(e.isIntersecting)tryPlay();else v.pause();});},{threshold:.25}).observe(box);
-    }
-    // click: restart from the beginning with sound
-    start.addEventListener('click',function(){started=true;box.classList.remove('is-preview');v.loop=false;v.muted=false;v.currentTime=0;v.controls=true;start.hidden=true;v.play();});
-    // any pause (button, click on video, tab switch) shows the Growth Sessions card
-    v.addEventListener('pause',function(){if(started&&!v.seeking&&!v.ended)show(false);});
-    // same card at the end, with a replay button
-    v.addEventListener('ended',function(){if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();show(true);});
-    v.addEventListener('play',function(){over.hidden=true;});
-    v.addEventListener('seeking',function(){over.hidden=true;});
-    resume.addEventListener('click',function(){if(v.ended)v.currentTime=0;v.play();});
-  })();
-  </script>
 
   <div class="stats">
     <div><b>24/7</b><span>Calls answered</span></div>
     <div><b>6 jobs</b><span>One system</span></div>
     <div><b>1–2 weeks</b><span>To full setup</span></div>
-    <div><b>From £497</b><span>Per month</span></div>
+    <div><b>£1,500</b><span>Done For You, per month</span></div>
   </div>
   <div class="assure"><span>30-day money-back guarantee</span><i>·</i><span>No contracts</span><i>·</i><span>Software access straight away</span><i>·</i><span>24/7 support</span></div>
 </div></header>
@@ -475,7 +424,7 @@ a.cell:hover{background:#faf9fd}
 
 <section class="band" id="who" style="background:var(--ink)"><div class="in">
   <div class="head"><p class="eyebrow">Built for your business</p>
-  <h2>One platform. Two <span class="it">specialised</span> experiences.</h2>
+  <h2>Health clinics. Built for <span class="it">high-value</span> treatments.</h2>
   <p class="lead">The campaigns, the receptionist and the follow-up run on the same platform. What changes is what it knows: your treatments, your workflows and your clients.</p></div>
   <div class="twin">
     <div class="pc">
@@ -486,10 +435,10 @@ a.cell:hover{background:#faf9fd}
       <a class="btn" href="#audit">Book a free audit</a>
     </div>
     <div class="pc">
-      <p class="eyebrow dot">Built for beauty clinics</p>
-      <h3>Turn more enquiries into <span class="it">regulars.</span></h3>
-      <ul><li>Never miss a booking while you are with a client.</li><li>Rebook automatically after every appointment.</li><li>Grow with ads, content and your own courses.</li></ul>
-      <p class="built"><b>Built for</b> medical aesthetics, injectables, laser, regenerative medicine, longevity, hair restoration, cosmetic surgery and more.</p>
+      <p class="eyebrow dot">Built for high-value treatments</p>
+      <h3>Make every <span class="it">consultation</span> count.</h3>
+      <ul><li>Ads built around one treatment at a time.</li><li>Every enquiry chased and booked in.</li><li>Reminders that help patients turn up.</li></ul>
+      <p class="built"><b>Built for</b> dental implants, cosmetic dentistry, orthodontics, cosmetic surgery, hair restoration, laser eye surgery and more.</p>
       <a class="btn" href="#audit">Book a free audit</a>
     </div>
   </div>
@@ -514,7 +463,7 @@ a.cell:hover{background:#faf9fd}
           <div class="a-sub">↻ Create another batch</div>
         </div>
         <div class="a-canvas"><div class="ad"><span class="plant"></span><span class="bd"></span><span class="hr"></span><span class="hd"></span><span class="hr" style="clip-path:inset(0 0 72% 0)"></span>
-          <div class="ov"><b>Skin that glows, naturally.</b><span>Skin booster consultations now open. Free skin assessment included.</span><em>Book a free consult →</em><small>LIMITED SPACES THIS MONTH</small></div></div></div>
+          <div class="ov"><b>Missing a tooth? Smile again.</b><span>Implant consultations now open. Initial assessment included.</span><em>Book a free consult →</em><small>LIMITED SPACES THIS MONTH</small></div></div></div>
       </div>
       <div class="a-foot"><span class="a-btn">Auto-arrange</span><span class="a-btn dk">Save</span><span class="a-btn">Download this ad</span><span class="a-btn ol">Launch ad</span></div>
       <span class="rip" style="left:424px;top:366px"></span><svg class="cur" style="left:424px;top:366px"><use href="#cursor"/></svg>
@@ -523,7 +472,7 @@ a.cell:hover{background:#faf9fd}
       <div class="numc">01</div>
       <p class="lab">Create</p>
       <h3>Ad creative built for your business</h3>
-      <p class="copy">Use Ad Studio &amp; Launcher to generate creative for the treatments and services you want more of, or start from a proven template and make it yours: colours, offer, images, in seconds.</p>
+      <p class="copy">We create ads for the treatment you want more of, in your branding, using our Ad Studio. You approve them before they go live.</p>
       <div class="tags"><span class="tag">Ad Studio &amp; Launcher</span><span class="tag">Image + video</span><span class="tag">Your branding</span></div>
       <a class="more-l" href="ad-studio.html">Learn more →</a>
     </div>
@@ -549,10 +498,10 @@ a.cell:hover{background:#faf9fd}
         <div class="card post" style="align-content:start">
           <span class="cap">Ad preview</span>
           <div style="display:flex;gap:7px;align-items:center"><span class="av"></span><div><b style="font-size:10px;display:block">Your Clinic</b><span style="font-size:8px;color:#8a879d">Sponsored</span></div></div>
-          <span style="font-size:9px;color:#4a4760">Thinking about lip filler? Natural results, a free consultation and aftercare included.</span>
+          <span style="font-size:9px;color:#4a4760">Thinking about dental implants? Book a consultation and get a clear treatment plan.</span>
           <div style="height:150px;border-radius:4px;background:linear-gradient(150deg,#2a1f55,#5b34c9 60%,#b9a2ff);position:relative;overflow:hidden">
             <span style="position:absolute;right:-20px;bottom:-26px;width:120px;height:140px;border-radius:50%;background:#e9cdbd;opacity:.9"></span>
-            <b style="position:absolute;left:10px;top:12px;color:#fff;font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.05">Natural lip<br>enhancement</b>
+            <b style="position:absolute;left:10px;top:12px;color:#fff;font-family:var(--serif);font-weight:400;font-size:19px;line-height:1.05">Dental implant<br>consultations</b>
             <span style="position:absolute;left:10px;bottom:12px;background:#fff;color:#3d2a8a;font-size:8.5px;font-weight:700;padding:4px 9px;border-radius:4px">Book now »</span>
           </div>
           <div style="display:flex;justify-content:space-between;align-items:center;background:#f6f5fa;padding:6px 8px;border-radius:4px"><b style="font-size:8.5px">Book your free consultation</b><span class="a-mini">Learn more</span></div>
@@ -565,7 +514,7 @@ a.cell:hover{background:#faf9fd}
       <div class="numc">02</div>
       <p class="lab">Attract</p>
       <h3>Ads that fill your diary</h3>
-      <p class="copy">Launch proven campaigns on Facebook, Instagram, Google, TikTok and LinkedIn in a few clicks. Pre-built creative for your services. No agency retainer, no waiting weeks for artwork.</p>
+      <p class="copy">We launch and manage your campaigns on Facebook, Instagram, Google, TikTok and LinkedIn, aimed at people near your clinic.</p>
       <div class="tags"><span class="tag">Few-click launch</span><span class="tag">5 ad platforms</span><span class="tag">Ad Studio &amp; Launcher</span></div>
       <a class="more-l" href="ad-studio.html#launch">Learn more →</a>
     </div>
@@ -577,10 +526,10 @@ a.cell:hover{background:#faf9fd}
       <div class="a-split" style="grid-template-columns:1fr 1fr;height:425px">
         <div class="lp-side">
           <div style="display:flex;justify-content:flex-end;gap:6px"><span class="a-btn" style="background:#fff">Save draft</span><span class="a-mini dk" style="padding:6px 10px">Publish</span></div>
-          <div class="lp-pub"><span>✓ PUBLISHED · LIVE AT yourbusiness.co.uk/skin</span><span><span class="a-mini" style="background:#fff;color:#4a4760">Copy</span> <span class="a-mini dk">Open ↗</span></span></div>
+          <div class="lp-pub"><span>✓ PUBLISHED · LIVE AT yourclinic.co.uk/implants</span><span><span class="a-mini" style="background:#fff;color:#4a4760">Copy</span> <span class="a-mini dk">Open ↗</span></span></div>
           <div class="lp-pub" style="background:#f3f0fd;border-color:#dcd3fa;color:#3d2a8a"><span>✓ Loaded business: Your Clinic</span></div>
           <div class="card" style="padding:9px;display:grid;gap:6px"><span class="cap">Quick start</span><b style="font-size:10px">Auto-fill from your website</b><div class="inp"><span>https://yourbusiness.co.uk</span><i></i></div></div>
-          <div class="chips"><span class="cap" style="margin-right:4px">Template</span><span>Classic</span><span class="on">Aesthetics</span><span>Beauty</span><span>Physio</span><span>Wellness</span></div>
+          <div class="chips"><span class="cap" style="margin-right:4px">Template</span><span>Classic</span><span class="on">Implants</span><span>Dental</span><span>Physio</span><span>Private GP</span></div>
           <div class="card"><div class="a-row">Customisations<i>›</i></div><div class="a-row">Brand colours<i>›</i></div><div class="a-row">SEO &amp; sharing<i>Google + social ›</i></div><div class="a-row" style="border:0">Tracking &amp; analytics<i>›</i></div></div>
         </div>
         <div class="lp-prev">
@@ -588,8 +537,8 @@ a.cell:hover{background:#faf9fd}
           <div class="phone">
             <b style="color:var(--accent-d);font-size:11px">Your Clinic</b>
             <span style="justify-self:start;background:#fff1de;color:#a5621a;font-size:8px;font-weight:700;padding:3px 8px;border-radius:999px">Free consultation</span>
-            <h5>Book Your Free Skin Consultation</h5>
-            <span style="font-size:9px;color:#6b6880">Includes a full skin assessment and a personalised treatment plan.</span>
+            <h5>Book Your Implant Consultation</h5>
+            <span style="font-size:9px;color:#6b6880">Includes a full assessment and a personalised treatment plan.</span>
             <span class="chk">No-pressure consultation</span><span class="chk">Same-week appointments available</span><span class="chk">Aftercare included</span>
             <div class="offer"><b>£0</b><span style="font-size:8.5px;color:#4a4760"><b style="font-size:9px;color:#1b1830">Free assessment</b><br>Pay nothing to find out what suits you</span></div>
             <span class="go" style="justify-content:center">Claim my free consultation</span>
@@ -623,7 +572,7 @@ a.cell:hover{background:#faf9fd}
         <div class="thread">
           <div class="th-h"><b style="font-size:11px">Sarah M. <span class="ch">SMS</span></b><span class="sw"><i></i>AI assistant on</span></div>
           <div class="msgs">
-            <div class="m c">Hi, saw your ad for skin boosters. Do you have anything this week?</div>
+            <div class="m c">Hi, saw your ad for dental implants. Do you have anything this week?</div>
             <div class="m a">Hi Sarah! Yes, we have a few free consultation slots. Which works best?<div class="slots"><span class="on">Thu 10:30</span><span>Thu 14:15</span><span>Fri 09:00</span></div></div>
             <div class="m c">Thursday 10:30 please</div>
             <div class="m a">You're booked ✓ Thursday at 10:30. We'll text you a reminder the day before.</div>
@@ -686,7 +635,7 @@ a.cell:hover{background:#faf9fd}
         </div>
         <div class="rside">
           <span class="cap">SMS preview</span>
-          <div class="sms">Hi Sarah, it's been 5 weeks since your skin booster. Ready for your top-up? Reply YES and we'll find you a time.</div>
+          <div class="sms">Hi Sarah, it's been 6 months since your check-up. Ready for your hygiene visit? Reply YES and we'll find you a time.</div>
           <div class="sms" style="background:#3d2a8a;color:#fff;border-radius:12px 12px 3px 12px;justify-self:end">YES</div>
           <div class="sms">Lovely! I can do Tue 11:00 or Wed 16:30.</div>
           <div class="card" style="padding:8px 10px;display:grid;gap:6px;margin-top:4px"><span class="cap">Also running</span><span style="font-size:9.5px">Aftercare check-in · day 2</span><span style="font-size:9.5px">No-show follow-up</span><span style="font-size:9.5px">Birthday offer</span></div>
@@ -718,7 +667,7 @@ a.cell:hover{background:#faf9fd}
     <div class="r"><div>Rebooking</div><div>Rarely done</div><div class="y">Automatic</div></div>
     <div class="r"><div>Contract</div><div>Often 12 months</div><div class="y">Cancel anytime</div></div>
   </div>
-  <p class="note">Add your real supplier costs per row for a full £ comparison. Kinnly from £497/month.</p>
+  <p class="note">Add your real supplier costs per row for a full £ comparison. Kinnly from £497 a month, or £1,500 with ads run for you.</p>
   <div style="text-align:center;margin-top:28px"><a class="btn" href="#audit">Book a free strategy audit</a></div>
 </div></section>
 
@@ -727,8 +676,8 @@ a.cell:hover{background:#faf9fd}
 
 <section class="band light" id="pricing"><div class="in">
   <div class="head" style="margin-bottom:0"><p class="eyebrow">Pricing</p>
-  <h2>Plans from <span class="it">£497 a month.</span></h2>
-  <p class="lead">Two plans, monthly or annual, with free onboarding on annual plans and Monthly Growth Sessions on every plan.</p>
+  <h2>Done For You, <span class="it">£1,500 a month.</span></h2>
+  <p class="lead">Plus £950 setup on monthly billing. Founding offer: our first three clinics pay £997 a month with no setup fee, in return for a case study. Follow-up and booking only is £497 a month.</p>
   <a class="btn" href="pricing.html" style="margin-top:8px">See plans and pricing</a></div>
 </div></section>
 
@@ -741,7 +690,7 @@ a.cell:hover{background:#faf9fd}
 
 <footer style="padding-block:56px 32px"><div class="in" style="display:block">
   <div class="fgrid">
-    <div><a class="logo" href="#top" style="display:flex"><img src="kinnly-logo-white.svg?v=3" alt="Kinnly" width="123" height="30"></a><p>The AI front desk and growth platform for health clinics, beauty clinics and appointment-based businesses.</p></div>
+    <div><a class="logo" href="#top" style="display:flex"><img src="kinnly-logo-white.svg?v=3" alt="Kinnly" width="123" height="30"></a><p>Ads, follow-up and booking for private health clinics.</p></div>
     <div><b>Features</b><a href="receptionist.html">AI Receptionist</a><a href="messaging.html">AI Messaging</a><a href="ad-studio.html">Ad Studio &amp; Launcher</a><a href="landing-pages.html">Landing Pages</a><a href="local-seo.html">Local SEO</a><a href="retention.html">Retention</a><a href="growth-sessions.html">Growth Sessions</a></div>
     <div><b>Company</b><a href="#top">Home</a><a href="pricing.html">Pricing</a><a href="#audit">Book a free audit</a></div>
     <div><b>Support</b><a href="#audit">Contact us</a><a href="growth-sessions.html">Growth Sessions</a><a href="affiliate.html">Affiliate programme</a></div>

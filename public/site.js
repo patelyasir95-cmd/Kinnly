@@ -28,7 +28,7 @@
       document.querySelectorAll('.plan .amt').forEach(function(p){var s=p.querySelector('span');s.textContent=annual?p.dataset.a:p.dataset.m;p.classList.remove('flip');void p.offsetWidth;p.classList.add('flip')});
       try{localStorage.setItem('kinnly-bill',annual?'a':'m')}catch(e){}}
     bm.addEventListener('click',function(){set(false)});ba.addEventListener('click',function(){set(true)});
-    var saved=null;try{saved=localStorage.getItem('kinnly-bill')}catch(e){}set(saved!=='m');
+    var saved=null;try{saved=localStorage.getItem('kinnly-bill')}catch(e){}set(saved==='a');
   }
   var calc=document.getElementById('calc');
   if(calc){
